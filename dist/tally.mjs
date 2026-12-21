@@ -4,7 +4,7 @@ import process from 'node:process';
 import http from 'node:http';
 import readline from 'node:readline';
 import stream from 'node:stream';
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 import { utility } from './utility.mjs';
 import { logger } from './logger.mjs';
 import { database } from './database.mjs';
@@ -88,7 +88,7 @@ class _tally {
                 if (pathTallyExportDefinition.endsWith('.yaml')) {
                     //Load YAML export definition file
                     if (fs.existsSync(`./${pathTallyExportDefinition}`)) {
-                        let objYAML = yaml.load(fs.readFileSync(`./${pathTallyExportDefinition}`, 'utf-8'));
+                        let objYAML = load(fs.readFileSync(`./${pathTallyExportDefinition}`, 'utf-8'));
                         this.lstTableMasterYaml = objYAML['master'];
                         this.lstTableTransactionYaml = objYAML['transaction'];
                         this.lstTableYaml = [...this.lstTableMasterYaml, ...this.lstTableTransactionYaml];

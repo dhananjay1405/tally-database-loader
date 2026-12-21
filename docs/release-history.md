@@ -1,5 +1,11 @@
 ## Release History
 
+**Version: 1.0.55 [21-Dec-2026]**<br>
+
+Fixed:
+* Upgraded mysql2 dependency to higher one for the security reason as state in PR #63 reported by @skytale-bot
+* Changes in typescript code to allow compiling it via Typescript 7.x compiler
+
 **Version: 1.0.44 [02-Aug-2026]**<br>
 
 Fixed:
